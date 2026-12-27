@@ -1,0 +1,13 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { line-height: 1.5; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #4cc9f0; outline-offset: 3px; }
+.g-player { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0,0,0,.94); animation: g-in .25s ease; }
+.g-screen { width: min(96vw, 140vh); aspect-ratio: 16 / 9; background: #000; }
+.g-screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+.g-close { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 20px; }
+@keyframes g-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; } }

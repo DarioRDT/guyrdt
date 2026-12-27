@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>GuyRDT - רילס</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;800;900&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body { overflow: hidden; background: #000; color: #fff; font-family: Heebo, sans-serif; }
+main { height: 100vh; height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.slide { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 22px 76px; }
+.back { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(26px) brightness(.36) saturate(1.3); max-width: none; }
+.back.first { filter: brightness(.5); inset: 0; width: 100%; height: 100%; object-position: 50% 30%; }
+.slide > :not(.back) { position: relative; opacity: 0; translate: 0 40px; transition: opacity .6s, translate .6s; }
+.slide.on > :not(.back) { opacity: 1; translate: 0 0; }
+.slide > :nth-child(3) { transition-delay: .12s; } .slide > :nth-child(4) { transition-delay: .24s; } .slide > :nth-child(5) { transition-delay: .36s; } .slide > :nth-child(6) { transition-delay: .48s; }
+h1 { font-size: clamp(56px, 17vw, 150px); font-weight: 900; line-height: .95; letter-spacing: -.02em; }
+h2 { font-size: clamp(32px, 9vw, 70px); font-weight: 900; line-height: 1.1; }
+p { font-size: clamp(16px, 4.2vw, 21px); max-width: 32em; margin-top: 10px; }
+.tag { opacity: .75; font-weight: 300; }
+.clip { width: min(100%, 860px, 100vh); aspect-ratio: 16/9; margin-top: 22px; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 30px 70px #000c; flex: none; }
+.clip img, .clip iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.clip button { display: block; width: 100%; height: 100%; position: relative; }
+.clip button::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 70px; height: 70px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-size: 24px; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 #fff9 } 100% { box-shadow: 0 0 0 26px #fff0 } }
+.chip { display: inline-block; font-size: 13px; font-weight: 500; border: 1px solid #fff6; border-radius: 30px; padding: 4px 14px; margin-bottom: 12px; }
+.face { width: min(44vw, 220px, 28vh); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid #fff; margin-bottom: 14px; }
+.btn { margin-top: 18px; display: inline-block; min-width: 230px; padding: 13px 24px; border-radius: 40px; font-weight: 800; background: #fff; color: #000; }
+.btn.line { background: none; color: #fff; border: 2px solid #fff; margin-top: 12px; }
+.hint { position: absolute !important; bottom: max(22px, env(safe-area-inset-bottom)); font-size: 13px !important; letter-spacing: .1em; }
+.hint::after { content: "⌄"; display: block; font-size: 30px; line-height: .8; animation: bob 1.2s infinite alternate; }
+@keyframes bob { to { transform: translateY(10px) } }
+.bars { position: fixed; top: max(6px, env(safe-area-inset-top)); inset-inline: 10px; z-index: 5; display: flex; gap: 4px; }
+.bars button { flex: 1; height: 16px; position: relative; }
+.bars button::after { content: ""; position: absolute; inset-inline: 0; top: 6px; height: 3px; border-radius: 3px; background: #ffffff40; transition: background .3s; }
+.bars button.done::after { background: #fff; }
+.rail { position: fixed; bottom: 18px; left: 14px; z-index: 5; display: flex; flex-direction: column; gap: 10px; }
+.rail a { width: 44px; height: 44px; border-radius: 50%; background: #0008; border: 1px solid #fff4; display: grid; place-items: center; font-size: 20px; }
+@media (max-height: 520px) { .slide { padding-block: 26px 14px; } .clip { width: min(100%, 100vh); margin-top: 8px; } .chip { margin-bottom: 2px; } h2 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<nav class="bars"></nav>
+<main></main>
+<div class="rail"></div>
+<script src="../shared/content.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const clip = v => `<div class="clip"><button data-inline="${v.id}" aria-label="ניגון ${v.title}"><img src="${G.poster(v)}" alt="" loading="lazy"></button></div>`;
+const back = src => `<img class="back" src="${src}" alt="" loading="lazy">`;
+const slides = [
+  `<img class="back first" src="${G.poster(G.sections[2].videos[0])}" alt=""><h1>${G.name.replace(" ", "<br>")}</h1><p>${G.role}</p><p class="tag">${G.tag}</p><p class="hint">החליקו למעלה</p>`,
+  `${back(G.poster(G.showreel))}<h2>${G.showreel.title}</h2>${clip(G.showreel)}`,
+  `${back(G.bg)}<img class="face" src="${G.portrait}" alt="${G.name}"><h2>${G.aboutTitle}</h2><p>${G.about}</p>`,
+  ...G.sections.flatMap(s => s.videos.map((v, i) =>
+    `${back(G.poster(v))}<div><span class="chip">${s.title} · ${i + 1}/${s.videos.length}</span></div><h2>${v.title}</h2>${clip(v)}<p>${s.text}</p>`)),
+  `${back(G.bg)}<h2>${G.name}</h2><p>${G.role}</p><a class="btn" href="${G.email}">דברו איתי</a><a class="btn line" href="${G.insta}">Instagram</a><a class="btn line" href="${G.folio}">תיק עבודות</a>`
+];
+$("main").innerHTML = slides.map(s => `<section class="slide">${s}</section>`).join("");
+$(".bars").innerHTML = slides.map((_, i) => `<button aria-label="מסך ${i + 1}"></button>`).join("");
+$(".rail").innerHTML = `<a href="${G.email}" aria-label="מייל">✉</a><a href="${G.insta}" aria-label="Instagram">◎</a>`;
+
+const all = [...document.querySelectorAll(".slide")], marks = [...document.querySelectorAll(".bars button")];
+/* Leaving a slide puts the poster back, so only one video plays at a time. */
+const reset = s => s.querySelectorAll(".clip[data-id]").forEach(c => { c.outerHTML = clip(G.all().find(x => x.id === c.dataset.id)); });
+const io = new IntersectionObserver(list => list.forEach(e => {
+  const i = all.indexOf(e.target);
+  if (e.isIntersecting && e.intersectionRatio >= .55) { e.target.classList.add("on"); marks.forEach((m, k) => m.classList.toggle("done", k <= i)); }
+  else if (!e.isIntersecting || e.intersectionRatio < .2) { e.target.classList.remove("on"); reset(e.target); }
+}), { root: $("main"), threshold: [0, .2, .55] });
+all.forEach(s => io.observe(s));
+marks.forEach((m, i) => m.addEventListener("click", () => all[i].scrollIntoView({ behavior: "smooth" })));
+$("main").addEventListener("click", e => {
+  const b = e.target.closest("[data-inline]");
+  if (!b) return;
+  const box = b.parentElement;
+  box.dataset.id = b.dataset.inline;
+  box.replaceChildren(G.frame(G.all().find(x => x.id === b.dataset.inline)));
+});
+addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); $("main").scrollBy({ top: (e.key === "ArrowDown" ? 1 : -1) * $("main").clientHeight, behavior: "smooth" }); }
+});
+</script>
+</body>
+</html>

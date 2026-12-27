@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>GuyRDT - קולנוע</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;900&family=Assistant:wght@300;400;700&family=Space+Mono&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root { --gold: #e8b04b; --ink: #f1ece2; }
+html { scroll-behavior: smooth; }
+body { background: #070606; color: var(--ink); font-family: Assistant, sans-serif; }
+body::after { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .09; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain .8s steps(4) infinite; }
+@keyframes grain { 25% { transform: translate(3%,-2%) } 50% { transform: translate(-2%,4%) } 75% { transform: translate(4%,1%) } }
+.hud { position: fixed; top: 0; inset-inline: 0; z-index: 40; display: flex; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 18px 24px; direction: ltr; font: 12px "Space Mono", monospace; letter-spacing: .1em; background: linear-gradient(#000c, #0000); pointer-events: none; }
+.hud b { color: #ff4d3d; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2 } }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: grid; place-items: center; text-align: center; overflow: hidden; }
+.slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.18); transition: opacity 1.6s, transform 7s linear; filter: brightness(.42) saturate(.8); }
+.slides img.on { opacity: 1; transform: scale(1); }
+.hero::before, .hero::after { content: ""; position: absolute; inset-inline: 0; height: 50%; background: #000; z-index: 3; animation: bars 1.6s .3s cubic-bezier(.7,0,.2,1) forwards; }
+.hero::before { top: 0; } .hero::after { bottom: 0; }
+@keyframes bars { to { height: 9% } }
+.title { position: relative; z-index: 2; padding: 0 20px; }
+h1 { font: 900 clamp(58px, 15vw, 170px)/.95 "Frank Ruhl Libre", serif; }
+h1 span { display: inline-block; opacity: 0; filter: blur(14px); animation: focus 1.4s forwards; }
+@keyframes focus { to { opacity: 1; filter: blur(0) } }
+.role { margin-top: 18px; font-size: clamp(18px, 3.4vw, 30px); color: var(--gold); }
+.tag { margin-top: 8px; font-weight: 300; font-size: clamp(14px, 2.4vw, 20px); letter-spacing: .14em; }
+.cta { margin-top: 34px; display: inline-flex; align-items: center; gap: 12px; padding: 13px 28px; border: 1px solid var(--gold); border-radius: 2px; font-weight: 700; transition: background .25s, color .25s; }
+.cta:hover { background: var(--gold); color: #100c04; }
+section { padding: 72px 0; }
+.pad { padding-inline: clamp(20px, 7vw, 110px); }
+.scene { font: 12px "Space Mono", monospace; color: var(--gold); letter-spacing: .25em; direction: ltr; text-align: right; }
+h2 { font: 900 clamp(38px, 8vw, 84px)/1.1 "Frank Ruhl Libre", serif; }
+.lead { max-width: 34em; margin-top: 10px; font-size: clamp(17px, 2.2vw, 22px); color: #f1ece2cc; }
+.reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 7vw, 110px); padding: 26px clamp(20px, 7vw, 110px); background: #111; scrollbar-width: thin; }
+.shot { flex: 0 0 min(80vw, 520px); scroll-snap-align: start; text-align: right; }
+.shot figure { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s, filter .5s; filter: saturate(.8); }
+.shot:hover img { transform: scale(1.07); filter: saturate(1.15); }
+.shot figure::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 62px; height: 62px; border-radius: 50%; border: 1px solid #fff; display: grid; place-items: center; background: #0006; color: #fff; }
+.shot span { display: block; margin-top: 10px; font: 500 20px "Frank Ruhl Libre", serif; }
+.strip { height: 14px; background: repeating-linear-gradient(90deg, #070606 0 14px, #2a2622 14px 24px); }
+.films { margin-top: 26px; }
+.swipe { margin-top: 10px; font: 12px "Space Mono", monospace; color: #f1ece277; }
+.about { display: grid; gap: 34px; align-items: center; text-align: center; justify-items: center; }
+.about img { width: min(78vw, 420px); aspect-ratio: 4/5; object-fit: cover; border: 10px solid #f1ece2; transform: rotate(3deg); box-shadow: 0 30px 60px #000; }
+.about [data-r] p { margin-inline: auto; }
+@media (min-width: 860px) { .about { grid-template-columns: 1fr 420px; text-align: right; justify-items: start; } .about [data-r] p { margin-inline: 0; } }
+[data-r] { opacity: 0; translate: 0 46px; transition: opacity .9s, translate .9s; }
+[data-r].in { opacity: 1; translate: 0 0; }
+footer { text-align: center; padding: 90px 20px 70px; }
+footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+footer .links .cta { margin: 0; }
+</style>
+</head>
+<body>
+<div class="hud"><span><b>●</b> REC</span><span id="tc">00:00:00:00</span></div>
+<header class="hero">
+  <div class="slides"></div>
+  <div class="title">
+    <h1></h1><p class="role"></p><p class="tag"></p>
+    <button class="cta" id="reelBtn">▶ שואוריל</button>
+  </div>
+</header>
+<main></main>
+<footer>
+  <h2 data-r>FIN.</h2>
+  <div class="links" data-r></div>
+</footer>
+<script src="../shared/content.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+$("h1").innerHTML = G.name.split(" ").map((w, i) => `<span style="animation-delay:${1 + i * .35}s">${w}</span>`).join(" ");
+$(".role").textContent = G.role;
+$(".tag").textContent = G.tag;
+$("#reelBtn").dataset.play = G.showreel.id;
+$(".slides").innerHTML = G.all().filter(v => !v.poster).reverse().map(v => `<img src="${G.poster(v)}" alt="">`).join("");
+const slides = [...document.querySelectorAll(".slides img")];
+let n = 0; slides[0].classList.add("on");
+if (!G.still) setInterval(() => { slides[n].classList.remove("on"); n = (n + 1) % slides.length; slides[n].classList.add("on"); }, 3800);
+
+$("main").innerHTML =
+  `<section class="pad about"><div data-r><p class="scene">SCENE 01</p><h2>${G.aboutTitle}</h2><p class="lead">${G.about}</p></div><img data-r src="${G.portrait}" alt="${G.name}"></section>` +
+  G.sections.map((s, i) => `<section><div class="pad" data-r><p class="scene">SCENE 0${i + 2}</p><h2>${s.title}</h2><p class="lead">${s.text}</p><p class="swipe">← ${s.videos.length} סרטים, החליקו הצידה</p></div>
+    <div class="films" data-r><div class="strip"></div><div class="reel">${s.videos.map(v => `<button class="shot" data-play="${v.id}"><figure><img src="${G.poster(v)}" alt="" loading="lazy"></figure><span>${v.title}</span></button>`).join("")}</div><div class="strip"></div></div></section>`).join("");
+
+$("footer .links").innerHTML = `<a class="cta" href="${G.email}">דברו איתי</a><a class="cta" href="${G.insta}">Instagram</a><a class="cta" href="${G.folio}">תיק עבודות</a>`;
+
+const t0 = performance.now();
+setInterval(() => {
+  const s = (performance.now() - t0) / 1000, p = x => String(Math.floor(x)).padStart(2, "0");
+  $("#tc").textContent = [p(s / 3600), p(s / 60 % 60), p(s % 60), p(s * 25 % 25)].join(":");
+}, 40);
+G.reveal();
+</script>
+</body>
+</html>
